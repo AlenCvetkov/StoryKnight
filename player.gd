@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const SWING_SOUND := preload("res://sounds/sword_swing.wav")
+
 @export var speed = 180
 @export var jump_velocity = -400
 var is_attacking: bool = false
@@ -15,6 +17,8 @@ func _ready() -> void:
 	hitbox_offset = hitbox.position
 	spaw_position = global_position
 	$Health.died.connect(_on_player_died)
+	if GameState.armor_upgrade_purchased:
+		activate_armor_effect()
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack") and not is_attacking:
@@ -58,7 +62,18 @@ func process_animation():
 		animated_sprite.play("run")
 		animated_sprite.flip_h = direction < 0
 	else:
-		animated_sprite.play("idle")
+		var idle_animation: StringName = &"idle"
+		if GameState.armor_upgrade_purchased and animated_sprite.sprite_frames.has_animation(&"effect_idle"):
+			idle_animation = &"effect_idle"
+		if animated_sprite.animation != idle_animation:
+			animated_sprite.play(idle_animation)
+
+func activate_armor_effect() -> void:
+	# Keep the armor visible during run, jump, and attack animations.
+	animated_sprite.modulate = Color(0.78, 0.9, 1.0, 1.0)
+	if is_on_floor() and not is_attacking and Input.get_axis("left", "right") == 0.0:
+		if animated_sprite.sprite_frames.has_animation(&"effect_idle"):
+			animated_sprite.play(&"effect_idle")
 
 func _update_hitbox_offset() -> void:
 	var x := hitbox_offset.x
@@ -71,7 +86,11 @@ func _update_hitbox_offset() -> void:
 
 func attack() -> void:
 	is_attacking = true
-	var attack_animations: Array[StringName] = [&"attack", &"attack2"]
+	var attack_animations: Array[StringName]
+	if GameState.damage_upgrade_purchased:
+		attack_animations = [&"effect_attack1", &"effect_attack2"]
+	else:
+		attack_animations = [&"attack", &"attack2"]
 	var chosen_attack: StringName = attack_animations.pick_random()
 
 	if not animated_sprite.sprite_frames.has_animation(chosen_attack):
@@ -80,11 +99,12 @@ func attack() -> void:
 		return
 
 	animated_sprite.play(chosen_attack)
+	$SwingSound.play()
 	
-	# Чекаме мал дел од секундата (додека се отвора замавот од анимацијата)
+
 	await get_tree().create_timer(0.1).timeout
 	
-	# Проверуваме кои тела се во моментов допирна точка со хитбоксот
+
 	var overlapping_bodies = hitbox.get_overlapping_bodies()
 	for body in overlapping_bodies:
 		if body.is_in_group("enemy_monster"):
@@ -92,10 +112,10 @@ func attack() -> void:
 			if enemy_health != null:
 				if body.has_method("apply_knockback"):
 					body.call("apply_knockback", global_position)
-				enemy_health.take_damage(25)
+				enemy_health.take_damage(25 + GameState.damage_bonus)
 				print("Hit enemyMonster")
 
-	# Чекаме да заврши целата анимација до крај
+
 	await animated_sprite.animation_finished
 	is_attacking = false
 	
@@ -113,4 +133,5 @@ func _on_player_died() -> void:
 	
 	animated_sprite.play("idle")
 	set_physics_process(true)
+	
 	
