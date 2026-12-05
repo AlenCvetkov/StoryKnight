@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://d38oh1eb7f38l"]
+
+[ext_resource type="Script" uid="uid://dt2av2ty055y1" path="res://GdTscn/snake_platform_1.gd" id="1_2qblc"]
+[ext_resource type="Texture2D" uid="uid://bn0av7blvyyf5" path="res://backgrund/GrassDirt.png" id="1_42ipl"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vfuf3"]
+atlas = ExtResource("1_42ipl")
+region = Rect2(63.200027, 0, 18.399994, 37.59999)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
+size = Vector2(33, 14)
+
+[node name="snakePlatform1" type="AnimatableBody2D" unique_id=1114469594]
+collision_layer = 4
+script = ExtResource("1_2qblc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1662967904]
+position = Vector2(-2, 3)
+rotation = 1.5707964
+scale = Vector2(1.0735294, 1)
+texture = SubResource("AtlasTexture_vfuf3")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1676382596]
+position = Vector2(-2.5, 2)
+shape = SubResource("RectangleShape2D_wvhbo")

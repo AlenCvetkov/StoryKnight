@@ -1,0 +1,42 @@
+[gd_scene format=3 uid="uid://bt7nxeedgna3x"]
+
+[ext_resource type="Script" uid="uid://b11fnqnl2h1ss" path="res://GdTscn/main_menu.gd" id="1_06t4h"]
+[ext_resource type="Texture2D" uid="uid://bc0emvxsdv6sx" path="res://backgrund/MainMenuButtons_.png" id="2_menu_buttons"]
+
+[sub_resource type="AtlasTexture" id="QuitButtonAtlas"]
+atlas = ExtResource("2_menu_buttons")
+region = Rect2(586, 18, 134, 64)
+
+[node name="Control" type="Control" unique_id=389017544]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_06t4h")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=115168791]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=577681922]
+layout_mode = 2
+
+[node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=504798064]
+custom_minimum_size = Vector2(240, 64)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Start
+"
+
+[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=551966717]
+texture_filter = 1
+custom_minimum_size = Vector2(220, 105)
+layout_mode = 2
+texture_normal = SubResource("QuitButtonAtlas")
+stretch_mode = 0
