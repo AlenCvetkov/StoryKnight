@@ -1,3 +1,4 @@
+<img width="985" height="645" alt="screenStoryKnight3lvl" src="https://github.com/user-attachments/assets/b9c02c77-6e2f-4265-a524-b6d76d77df18" />
 # StoryKnight
 
 StoryKnight is a 2D platformer game made with Godot 4.7.
@@ -8,7 +9,7 @@ StoryKnight is a 2D platformer game made with Godot 4.7.
 <p align="center">
   <img width="280" alt="screenStoryNight1lvl" src="https://github.com/user-attachments/assets/bcb2fd6c-dcd8-4075-ad89-65f4f79e5b14" />
   <img width="280" alt="screenStoryKnight3lvl" src="https://github.com/user-attachments/assets/8915c3f1-5772-4e81-978c-a4af74e9b9d5" />
-  <img width="280" alt="screenStoryKnight2lvl" src="https://github.com/user-attachments/assets/bcb2fd6c-dcd8-4075-ad89-65f4f79e5b14" />
+  <img width="280" alt="screenStoryKnight2lvl" src="https://github.com/user-attachments/assets/b9c02c77-6e2f-4265-a524-b6d76d77df18" />
 </p>
 
 
