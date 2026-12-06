@@ -693,8 +693,9 @@ animations = [{
 "speed": 10.0
 }]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_abi3o"]
-radius = 19.0
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_q7wwj"]
+radius = 14.999978
+height = 70.0034
 
 [node name="Player" type="CharacterBody2D" unique_id=1966529173 groups=["player"]]
 collision_mask = 4
@@ -702,6 +703,8 @@ script = ExtResource("1_sweqy")
 
 [node name="SwingSound" type="AudioStreamPlayer" parent="." unique_id=703647706]
 stream = ExtResource("10_swing")
+volume_db = -30.0
+pitch_scale = 2.49
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1943863859]
 shape = SubResource("RectangleShape2D_5nd0h")
@@ -710,16 +713,16 @@ shape = SubResource("RectangleShape2D_5nd0h")
 position = Vector2(0.99999976, -25)
 scale = Vector2(1.3169644, 1.3359375)
 sprite_frames = SubResource("SpriteFrames_7jktm")
-animation = &"dead"
+animation = &"attack"
 autoplay = "idle"
-frame_progress = 0.26381904
 
 [node name="Hitbox" type="Area2D" parent="." unique_id=929972495]
 collision_mask = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=838757717]
-position = Vector2(6, 4)
-shape = SubResource("CircleShape2D_abi3o")
+position = Vector2(9, 0.9999999)
+rotation = -1.5725417
+shape = SubResource("CapsuleShape2D_q7wwj")
 
 [node name="Health" type="Node" parent="." unique_id=1340407624]
 script = ExtResource("5_b26j0")

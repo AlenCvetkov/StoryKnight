@@ -122,16 +122,25 @@ region = Rect2(672, 96, 96, 96)
 [sub_resource type="SpriteFrames" id="SpriteFrames_wvhbo"]
 animations = [{
 "frames": [{
-"duration": 0.9,
+"duration": 1.9,
 "texture": SubResource("AtlasTexture_u5qbx")
 }, {
-"duration": 1.5,
+"duration": 1.9,
+"texture": SubResource("AtlasTexture_u5qbx")
+}, {
+"duration": 1.9,
+"texture": SubResource("AtlasTexture_u5qbx")
+}, {
+"duration": 1.9,
+"texture": SubResource("AtlasTexture_u5qbx")
+}, {
+"duration": 2.3,
 "texture": SubResource("AtlasTexture_8aouw")
 }, {
 "duration": 1.6,
 "texture": SubResource("AtlasTexture_hskpt")
 }, {
-"duration": 0.7,
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_jfo8m")
 }, {
 "duration": 0.5,
@@ -149,7 +158,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_uu5bi")
 }],
-"loop": 0,
+"loop": 1,
 "name": &"attack",
 "speed": 21.0
 }, {
@@ -223,14 +232,14 @@ animations = [{
 }],
 "loop": 1,
 "name": &"run",
-"speed": 17.0
+"speed": 15.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ifow5"]
 size = Vector2(34, 48.429688)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wvhbo"]
-radius = 164.0
+radius = 136.0
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_hfecm"]
 atlas = ExtResource("4_qm76p")
@@ -241,7 +250,7 @@ atlas = ExtResource("4_qm76p")
 region = Rect2(40.203, 92.523, 50, 2)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_ifow5"]
-radius = 28.071337
+radius = 16.0
 
 [node name="enemyMinotaur" type="CharacterBody2D" unique_id=1235983064 groups=["enemy_monster"]]
 collision_layer = 2
@@ -254,8 +263,9 @@ golden_key_scene = ExtResource("2_hq1lj")
 position = Vector2(4, 1.5)
 scale = Vector2(1.5663887, 1.5145196)
 sprite_frames = SubResource("SpriteFrames_wvhbo")
-animation = &"idle"
+animation = &"run"
 autoplay = "idle"
+frame_progress = 0.0048950342
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1596909893]
 position = Vector2(1, 0)
@@ -264,7 +274,6 @@ shape = SubResource("RectangleShape2D_ifow5")
 [node name="Sight" type="Area2D" parent="." unique_id=1950483321]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Sight" unique_id=1248553185]
-position = Vector2(-1, 0)
 shape = SubResource("CircleShape2D_wvhbo")
 
 [node name="Health" type="Node" parent="." unique_id=1335492168]
@@ -285,7 +294,7 @@ script = ExtResource("5_hq1lj")
 [node name="AttackArea" type="Area2D" parent="." unique_id=2146183522]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="AttackArea" unique_id=1663698265]
-position = Vector2(1, 1)
+position = Vector2(16, 0)
 shape = SubResource("CircleShape2D_ifow5")
 
 [connection signal="body_entered" from="Sight" to="." method="_on_sight_body_entered"]

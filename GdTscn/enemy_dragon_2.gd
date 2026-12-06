@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 @export var speed: float = 170.0
+@export var acceleration: float = 900.0
+@export var deceleration: float = 1200.0
 @export var contact_damage: int = 5
 @export var damage_interval: float = 1.0
 @export var contact_range: float = 38.0
@@ -18,17 +20,12 @@ func _physics_process(delta: float) -> void:
 	if target_player != null and is_instance_valid(target_player):
 
 		var direction = global_position.direction_to(target_player.global_position)
-		
-
-		velocity = direction * speed
-		
+		velocity = velocity.move_toward(direction * speed, acceleration * delta)
 
 		if direction.x != 0:
 			$AnimatedSprite2D.flip_h = direction.x < 0
 	else:
-
-		velocity.x = move_toward(velocity.x, 0, speed)
-		velocity.y = move_toward(velocity.y, 0, speed)
+		velocity = velocity.move_toward(Vector2.ZERO, deceleration * delta)
 
 	move_and_slide()
 	_try_damage_player()

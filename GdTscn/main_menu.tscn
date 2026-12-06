@@ -1,12 +1,6 @@
 [gd_scene format=3 uid="uid://bt7nxeedgna3x"]
 
 [ext_resource type="Script" uid="uid://b11fnqnl2h1ss" path="res://GdTscn/main_menu.gd" id="1_06t4h"]
-[ext_resource type="Texture2D" uid="uid://bc0emvxsdv6sx" path="res://backgrund/MainMenuButtons_.png" id="2_menu_buttons"]
-
-[sub_resource type="AtlasTexture" id="QuitButtonAtlas"]
-atlas = ExtResource("2_menu_buttons")
-region = Rect2(586, 18, 134, 64)
-
 [node name="Control" type="Control" unique_id=389017544]
 layout_mode = 3
 anchors_preset = 15
@@ -26,17 +20,39 @@ grow_vertical = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer" unique_id=577681922]
 layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.843137, 0.466667, 1)
+theme_override_colors/font_outline_color = Color(0.0509804, 0.0666667, 0.105882, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 62
+text = "STORY KNIGHT"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="CenterContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.815686, 0.878431, 0.937255, 1)
+theme_override_font_sizes/font_size = 20
+text = "An adventure awaits"
+horizontal_alignment = 1
 
 [node name="StartButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=504798064]
-custom_minimum_size = Vector2(240, 64)
+custom_minimum_size = Vector2(280, 68)
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
-text = "Start
-"
+theme_override_colors/font_color = Color(0.0470588, 0.0784314, 0.0941176, 1)
+theme_override_colors/font_hover_color = Color(0.0470588, 0.0784314, 0.0941176, 1)
+theme_override_colors/font_pressed_color = Color(0.0470588, 0.0784314, 0.0941176, 1)
+theme_override_font_sizes/font_size = 30
+text = "START GAME"
+clip_text = true
 
-[node name="QuitButton" type="TextureButton" parent="CenterContainer/VBoxContainer" unique_id=551966717]
-texture_filter = 1
-custom_minimum_size = Vector2(220, 105)
+[node name="QuitButton" type="Button" parent="CenterContainer/VBoxContainer" unique_id=551966717]
+custom_minimum_size = Vector2(280, 68)
 layout_mode = 2
-texture_normal = SubResource("QuitButtonAtlas")
-stretch_mode = 0
+theme_override_colors/font_color = Color(0.945098, 0.952941, 0.968627, 1)
+theme_override_colors/font_hover_color = Color(0.945098, 0.952941, 0.968627, 1)
+theme_override_colors/font_pressed_color = Color(0.945098, 0.952941, 0.968627, 1)
+theme_override_font_sizes/font_size = 30
+text = "QUIT"

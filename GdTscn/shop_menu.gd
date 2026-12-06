@@ -1,5 +1,8 @@
 extends Control
 
+const HOVER_SOUND := preload("res://sounds/ui_hover.wav")
+const SELECT_SOUND := preload("res://sounds/ui_select.wav")
+
 const HEALTH_20_COST: int = 2
 const HEALTH_50_COST: int = 4
 const DAMAGE_UPGRADE_COST: int = 5
@@ -15,9 +18,17 @@ const ARMOR_UPGRADE_COST: int = 5
 
 var player_health: Node = null
 var pause_button: BaseButton = null
+var _hover_sound: AudioStreamPlayer
+var _select_sound: AudioStreamPlayer
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	_hover_sound = _make_sound_player(HOVER_SOUND, -15.0)
+	_select_sound = _make_sound_player(SELECT_SOUND, -8.0)
+	for button in [health_20_button, health_50_button, damage_button, armor_button, close_button]:
+		button.mouse_entered.connect(_on_button_hovered.bind(button))
+		button.mouse_exited.connect(_on_button_unhovered.bind(button))
+		button.pressed.connect(_on_button_pressed)
 	health_20_button.pressed.connect(_on_health_20_pressed)
 	health_50_button.pressed.connect(_on_health_50_pressed)
 	damage_button.pressed.connect(_on_damage_pressed)
@@ -27,6 +38,29 @@ func _ready() -> void:
 	hide()
 	call_deferred("_cache_scene_nodes")
 	_refresh_ui()
+
+func _make_sound_player(stream: AudioStream, volume_db: float) -> AudioStreamPlayer:
+	var audio_player := AudioStreamPlayer.new()
+	audio_player.stream = stream
+	audio_player.volume_db = volume_db
+	audio_player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(audio_player)
+	return audio_player
+
+func _on_button_hovered(button: BaseButton) -> void:
+	_hover_sound.play()
+	var tween := button.create_tween()
+	button.pivot_offset = button.size * 0.5
+	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(button, "scale", Vector2(1.025, 1.025), 0.1)
+
+func _on_button_unhovered(button: BaseButton) -> void:
+	var tween := button.create_tween()
+	tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tween.tween_property(button, "scale", Vector2.ONE, 0.1)
+
+func _on_button_pressed() -> void:
+	_select_sound.play()
 
 func _cache_scene_nodes() -> void:
 	var player := get_tree().get_first_node_in_group("player")

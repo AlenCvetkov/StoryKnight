@@ -2,8 +2,13 @@ extends CharacterBody2D
 
 const SWING_SOUND := preload("res://sounds/sword_swing.wav")
 
-@export var speed = 180
-@export var jump_velocity = -400
+@export var speed: float = 180.0
+@export var acceleration: float = 1500.0
+@export var deceleration: float = 1900.0
+@export var jump_velocity: float = -400.0
+@export var coyote_time: float = 0.12
+@export var jump_buffer_time: float = 0.12
+@export_range(0.1, 1.0, 0.05) var jump_cut_multiplier: float = 0.55
 var is_attacking: bool = false
 var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -12,6 +17,8 @@ var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 var hitbox_offset: Vector2
 var spaw_position: Vector2 
+var _coyote_time_left: float = 0.0
+var _jump_buffer_left: float = 0.0
 
 func _ready() -> void:
 	hitbox_offset = hitbox.position
@@ -19,6 +26,9 @@ func _ready() -> void:
 	$Health.died.connect(_on_player_died)
 	if GameState.armor_upgrade_purchased:
 		activate_armor_effect()
+
+func set_checkpoint(checkpoint_position: Vector2) -> void:
+	spaw_position = checkpoint_position
 
 func _physics_process(delta):
 	if Input.is_action_just_pressed("attack") and not is_attacking:
@@ -37,14 +47,28 @@ func _physics_process(delta):
 	move_and_slide()
 
 func process_movement(delta):
-	if not is_on_floor():
+	if is_on_floor():
+		_coyote_time_left = coyote_time
+	else:
 		velocity.y += gravity * delta
+		_coyote_time_left = maxf(_coyote_time_left - delta, 0.0)
 
-	if Input.is_action_just_pressed("jump") and is_on_floor():
+	if Input.is_action_just_pressed("jump"):
+		_jump_buffer_left = jump_buffer_time
+	else:
+		_jump_buffer_left = maxf(_jump_buffer_left - delta, 0.0)
+
+	if _jump_buffer_left > 0.0 and _coyote_time_left > 0.0:
 		velocity.y = jump_velocity
+		_jump_buffer_left = 0.0
+		_coyote_time_left = 0.0
+	elif Input.is_action_just_released("jump") and velocity.y < 0.0:
+		velocity.y *= jump_cut_multiplier
 
 	var direction = Input.get_axis("left", "right")
-	velocity.x = direction * speed
+	var target_speed: float = direction * speed
+	var speed_change: float = acceleration if direction != 0.0 else deceleration
+	velocity.x = move_toward(velocity.x, target_speed, speed_change * delta)
 
 func process_animation():
 	var direction = Input.get_axis("left", "right")
@@ -58,9 +82,9 @@ func process_animation():
 			animated_sprite.play(air_animation)
 		return
 	
-	if direction != 0:
+	if absf(velocity.x) > 8.0:
 		animated_sprite.play("run")
-		animated_sprite.flip_h = direction < 0
+		animated_sprite.flip_h = velocity.x < 0.0
 	else:
 		var idle_animation: StringName = &"idle"
 		if GameState.armor_upgrade_purchased and animated_sprite.sprite_frames.has_animation(&"effect_idle"):
@@ -113,7 +137,10 @@ func attack() -> void:
 				if body.has_method("apply_knockback"):
 					body.call("apply_knockback", global_position)
 				enemy_health.take_damage(25 + GameState.damage_bonus)
-				print("Hit enemyMonster")
+			
+		if body.is_in_group("boss_crystal"):
+			if body.has_method("take_hit"):
+				body.take_hit()
 
 
 	await animated_sprite.animation_finished
@@ -127,6 +154,8 @@ func _on_player_died() -> void:
 	await animated_sprite.animation_finished
 	
 	global_position = spaw_position
+	_coyote_time_left = 0.0
+	_jump_buffer_left = 0.0
 	var player_health = $Health
 	player_health.current_health = player_health.max_health
 	player_health.health_changed.emit(player_health.current_health)

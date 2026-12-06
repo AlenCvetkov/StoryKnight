@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dxnn1xmjogtkx"]
+
+[ext_resource type="Script" uid="uid://cbgiv1i8rft6s" path="res://lava_crystal.gd" id="1_asrhq"]
+[ext_resource type="Texture2D" uid="uid://cinidhxjrsl4f" path="res://backgrund/mainlev_build.png" id="1_ucvhd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wvhbo"]
+size = Vector2(54, 67)
+
+[node name="LavaCrystal" type="StaticBody2D" unique_id=650264336 groups=["boss_crystal"]]
+collision_layer = 2
+script = ExtResource("1_asrhq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=658345768]
+position = Vector2(-3, 3.5)
+shape = SubResource("RectangleShape2D_wvhbo")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1292646255]
+modulate = Color(1.6384257, 0, 0, 1)
+position = Vector2(-2.75, 4.75)
+scale = Vector2(1.1896552, 1.161017)
+texture = ExtResource("1_ucvhd")
+region_enabled = true
+region_rect = Rect2(642.3999, 772.7999, 29.600098, 59.200012)

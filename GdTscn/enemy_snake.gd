@@ -1,6 +1,11 @@
 extends CharacterBody2D
 
+const COIN_PICKUP_SCENE: PackedScene = preload("res://GdTscn/coin.tscn")
+
 @export var speed: float = 100.0
+@export var acceleration: float = 700.0
+@export var deceleration: float = 1000.0
+@export var drops_coin: bool = false
 @export var gravity: float = 980.0
 @export var contact_damage: int = 5
 @export var damage_interval: float = 1.0
@@ -25,12 +30,12 @@ func _physics_process(delta: float) -> void:
 
 	if target_player != null and is_instance_valid(target_player):
 		var direction = global_position.direction_to(target_player.global_position).x
-		velocity.x = direction * speed
+		velocity.x = move_toward(velocity.x, direction * speed, acceleration * delta)
 
 		if direction != 0:
 			$AnimatedSprite2D.flip_h = direction > 0
 	else:
-		velocity.x = move_toward(velocity.x, 0, speed)
+		velocity.x = move_toward(velocity.x, 0, deceleration * delta)
 
 	move_and_slide()
 	_try_damage_player()
@@ -70,4 +75,20 @@ func _on_health_died() -> void:
 	$Sight/CollisionShape2D.set_deferred("disabled", true)
 	$CollisionShape2D.set_deferred("disabled", true)
 	await $AnimatedSprite2D.animation_finished
+	_drop_reward_coin()
 	queue_free()
+
+func _drop_reward_coin() -> void:
+	if not drops_coin:
+		return
+	var reward_coin := COIN_PICKUP_SCENE.instantiate() as Node2D
+	reward_coin.name = name + "_RewardCoin"
+	_keep_one_coin_pickup(reward_coin)
+	get_parent().add_child(reward_coin)
+	reward_coin.global_position = global_position
+
+func _keep_one_coin_pickup(reward_coin: Node2D) -> void:
+	for child in reward_coin.get_children():
+		if child is Area2D and child.name != "coin1":
+			reward_coin.remove_child(child)
+			child.free()

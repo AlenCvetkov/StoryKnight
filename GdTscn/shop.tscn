@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cpap2t04n4ohk" path="res://GdTscn/shop.gd" id="1_shop_script"]
 [ext_resource type="Script" uid="uid://cbprbukf3sptf" path="res://GdTscn/shop_menu.gd" id="2_shop_menu_script"]
-[ext_resource type="Texture2D" uid="uid://dxhfi7tr21prg" path="res://shopHouse/house.png" id="3_blqjs"]
+[ext_resource type="Texture2D" path="res://shopHouse/house.png" id="3_blqjs"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_shop"]
 radius = 56.0803

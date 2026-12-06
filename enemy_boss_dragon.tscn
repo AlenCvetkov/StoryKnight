@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://cb7jd2ooerkcv"]
+
+[ext_resource type="Script" uid="uid://ce0acaycb1ljd" path="res://enemy_boss_dragon.gd" id="1_mlt1e"]
+[ext_resource type="Texture2D" uid="uid://blrumjifsdiaf" path="res://enemy/enemyBossDragon/IDLE.png" id="1_wldk2"]
+[ext_resource type="PackedScene" uid="uid://c2x6maghqy0nj" path="res://fire_ball.tscn" id="2_q2wcd"]
+[ext_resource type="Script" uid="uid://cbk6a3ej5ich5" path="res://GdTscn/health.gd" id="3_health"]
+[ext_resource type="Script" uid="uid://p7d2gn51ofet" path="res://GdTscn/enemy_health_bar.gd" id="4_health_bar"]
+[ext_resource type="Texture2D" uid="uid://b05g6mn48on4w" path="res://healthbar/rpg (3).png" id="5_healthbar"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wvhbo"]
+radius = 38.052597
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mlt1e"]
+atlas = ExtResource("1_wldk2")
+region = Rect2(0, 0, 101, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q2wcd"]
+atlas = ExtResource("1_wldk2")
+region = Rect2(101, 0, 101, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v7ssq"]
+atlas = ExtResource("1_wldk2")
+region = Rect2(202, 0, 101, 81)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_anibv"]
+atlas = ExtResource("1_wldk2")
+region = Rect2(303, 0, 101, 81)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ifow5"]
+animations = [{
+"frames": [{
+"duration": 3.0,
+"texture": SubResource("AtlasTexture_mlt1e")
+}, {
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_q2wcd")
+}, {
+"duration": 1.5,
+"texture": SubResource("AtlasTexture_v7ssq")
+}, {
+"duration": 1.1,
+"texture": SubResource("AtlasTexture_anibv")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 26.01
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ifow5"]
+radius = 455.0703
+
+[sub_resource type="AtlasTexture" id="BossHealthBarRed"]
+atlas = ExtResource("5_healthbar")
+region = Rect2(30, 84, 50, 1.4)
+
+[sub_resource type="AtlasTexture" id="BossHealthBarGreen"]
+atlas = ExtResource("5_healthbar")
+region = Rect2(30, 92, 50, 1.4)
+
+[node name="enemyBossDragon" type="CharacterBody2D" unique_id=1146743421 groups=["enemy_monster"]]
+collision_layer = 2
+script = ExtResource("1_mlt1e")
+fireball_scene = ExtResource("2_q2wcd")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1637024290]
+position = Vector2(-5, 8)
+shape = SubResource("CircleShape2D_wvhbo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=547446938]
+position = Vector2(0, -1.9073486e-06)
+scale = Vector2(1.7277228, 1.6851852)
+sprite_frames = SubResource("SpriteFrames_ifow5")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.0031308373
+
+[node name="AttackSight" type="Area2D" parent="." unique_id=1311562891]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackSight" unique_id=341645328]
+shape = SubResource("CircleShape2D_ifow5")
+
+[node name="FireballSpawn" type="Marker2D" parent="." unique_id=1541648069]
+
+[node name="AttackTimer" type="Timer" parent="." unique_id=1179520346]
+
+[node name="Health" type="Node" parent="."]
+script = ExtResource("3_health")
+max_health = 300
+
+[node name="HealthBar" type="TextureProgressBar" parent="." groups=["enemy_monster"]]
+z_index = 1
+offset_left = -55.0
+offset_top = -84.0
+offset_right = 55.0
+offset_bottom = -75.0
+value = 300.0
+texture_under = SubResource("BossHealthBarRed")
+texture_progress = SubResource("BossHealthBarGreen")
+script = ExtResource("4_health_bar")
+
+[connection signal="body_entered" from="AttackSight" to="." method="_on_attack_sight_body_entered"]
+[connection signal="body_exited" from="AttackSight" to="." method="_on_attack_sight_body_exited"]

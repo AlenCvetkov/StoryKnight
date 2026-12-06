@@ -1,6 +1,8 @@
 extends CharacterBody2D
 
 @export var speed: float = 160.0
+@export var acceleration: float = 1000.0
+@export var deceleration: float = 1500.0
 @export var gravity: float = 980.0
 @export var knockback_duration: float = 0.15
 @export var knockback_friction: float = 1500.0
@@ -53,7 +55,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = knockback_velocity_x
 		knockback_velocity_x = move_toward(knockback_velocity_x, 0.0, knockback_friction * delta)
 	elif player_in_attack_range:
-		velocity.x = 0.0
+		velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
 		attack_timer -= delta
 
 		if attack_timer <= 0.0:
@@ -62,11 +64,11 @@ func _physics_process(delta: float) -> void:
 			attack_timer = attack_interval
 	elif target_player != null and is_instance_valid(target_player):
 		var direction := global_position.direction_to(target_player.global_position).x
-		velocity.x = direction * speed
+		velocity.x = move_toward(velocity.x, direction * speed, acceleration * delta)
 		if direction != 0.0:
 			animated_sprite_2d.flip_h = direction < 0.0
 	else:
-		velocity.x = move_toward(velocity.x, 0.0, speed)
+		velocity.x = move_toward(velocity.x, 0.0, deceleration * delta)
 
 	move_and_slide()
 
