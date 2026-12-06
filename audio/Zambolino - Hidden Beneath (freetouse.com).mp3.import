@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dlqypuybdr68y"
+path="res://.godot/imported/Zambolino - Hidden Beneath (freetouse.com).mp3-ac61ffd986306ab72b513ffcd8f4546f.mp3str"
+
+[deps]
+
+source_file="res://audio/Zambolino - Hidden Beneath (freetouse.com).mp3"
+dest_files=["res://.godot/imported/Zambolino - Hidden Beneath (freetouse.com).mp3-ac61ffd986306ab72b513ffcd8f4546f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

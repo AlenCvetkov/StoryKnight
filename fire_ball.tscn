@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://c2x6maghqy0nj"]
+
+[ext_resource type="Script" uid="uid://cid2wr4k0d6ud" path="res://fire_ball.gd" id="1_kgtyj"]
+[ext_resource type="Texture2D" uid="uid://dkn14t1kegbvw" path="res://enemy/enemyBossDragon/projectile - Copy (2).png" id="1_qsv8u"]
+[ext_resource type="Texture2D" uid="uid://bf7mjplcguwuv" path="res://enemy/enemyBossDragon/projectile - Copy.png" id="2_kgtyj"]
+[ext_resource type="Texture2D" uid="uid://djffy6anf1s3o" path="res://enemy/enemyBossDragon/projectile.png" id="3_4yyi3"]
+[ext_resource type="Texture2D" uid="uid://cmct3mjdpjry1" path="res://enemy/enemyBossDragon/projectile - Copy (2) - Copy.png" id="5_xdfro"]
+[ext_resource type="Texture2D" uid="uid://du8yci805c0ya" path="res://enemy/enemyBossDragon/projectile - Copy (2) - Copy - Copy.png" id="6_1xwvk"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_q2wcd"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_4yyi3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_kgtyj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("1_qsv8u")
+}],
+"loop": 1,
+"name": &"go",
+"speed": 22.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_xdfro")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_1xwvk")
+}],
+"loop": 0,
+"name": &"splash",
+"speed": 13.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mlt1e"]
+radius = 4.0
+
+[node name="FireBall" type="Area2D" unique_id=1739176287 groups=["player"]]
+collision_layer = 9
+collision_mask = 5
+script = ExtResource("1_kgtyj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1393040675]
+position = Vector2(-2.0000002, -1)
+rotation = 3.1415927
+scale = Vector2(1.0144832, 0.49308753)
+sprite_frames = SubResource("SpriteFrames_q2wcd")
+animation = &"splash"
+autoplay = "go"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=773621863]
+position = Vector2(11, -2)
+shape = SubResource("CircleShape2D_mlt1e")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
