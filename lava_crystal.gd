@@ -25,3 +25,9 @@ func take_hit() -> void:
 	if hits_left == 0:
 		depleted.emit()
 		print("Каменот ја изгуби светлината")
+
+
+func reset_for_next_cycle() -> void:
+	hits_left = hits_to_break
+	crystal_sprite.self_modulate = Color.WHITE
+	print("Каменот е повторно активен.")
